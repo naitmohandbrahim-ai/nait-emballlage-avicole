@@ -15,4 +15,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Build the server for Netlify (static assets go to dist/, the SSR handler
+  // becomes a Netlify Function). Lovable's own sandbox still overrides this
+  // with its Cloudflare preset, so editing in Lovable keeps working.
+  nitro: { preset: "netlify" },
 });
